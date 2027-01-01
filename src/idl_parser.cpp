@@ -2693,7 +2693,7 @@ CheckedError Parser::ParseEnum(const bool is_union, EnumDef** dest,
 
   // Ensure enum value uniqueness.
   auto prev_it = enum_def->Vals().begin();
-  for (auto it = prev_it + 1; it != enum_def->Vals().end(); ++it) {
+  for (auto it = prev_it + 1; it != enum_def->Vals().end(); ++it, ++prev_it) {
     auto prev_ev = *prev_it;
     auto ev = *it;
     if (prev_ev->GetAsUInt64() == ev->GetAsUInt64())
